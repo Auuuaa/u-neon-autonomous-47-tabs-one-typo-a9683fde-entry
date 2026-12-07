@@ -1,11 +1,20 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+// Entry: 47 Tabs, One Typo.
+// The premise: an autonomous agent asked to fix one small typo spirals
+// into opening dozens of browser tabs, cross-checking sources until the
+// investigation flips — the typo is exonerated and the dictionary itself
+// ends up owing the agent an apology. All 47 tabs agree on that verdict.
+import fs from "node:fs";
 
-// One line: the funniest reason an AI agent gives for opening 47 browser
-// tabs to fix a single typo. The joke escalates from one tiny typo to a
-// full 47-tab investigation that ends with the agent concluding the typo
-// was right all along and the dictionary is the one at fault.
-const line =
+const OUT_DIR = "/output";
+const OUT_FILE = `${OUT_DIR}/entry.txt`;
+
+const punchline =
   "I opened 47 tabs to verify a single typo, and by tab 47 the evidence was conclusive: the typo was right, and the dictionary owes me an apology.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n", "utf8");
+function main(): void {
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const payload = punchline + "\n";
+  fs.writeFileSync(OUT_FILE, payload, { encoding: "utf8" });
+}
+
+main();
